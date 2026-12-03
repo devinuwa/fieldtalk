@@ -45,6 +45,9 @@ class Store:
     def _connect(self) -> Connection:
         import sqlite3
 
+        # The data directory is gitignored, so it may not exist on a fresh
+        # checkout; create it rather than failing to open the database.
+        self._path.parent.mkdir(parents=True, exist_ok=True)
         conn = sqlite3.connect(str(self._path), detect_types=sqlite3.PARSE_DECLTYPES)
         conn.row_factory = sqlite3.Row
         try:
